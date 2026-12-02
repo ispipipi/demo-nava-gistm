@@ -17,7 +17,7 @@ import {
   Tema
 } from "../types";
 
-export type AppView = "resumen" | "avance" | "warnings" | "operacion" | "reporte" | "documentos" | "criterios" | "revision" | "analista";
+export type AppView = "resumen" | "avance" | "warnings" | "operacion" | "reporte" | "documentos" | "matriz" | "criterios" | "revision" | "analista";
 export type WarningFilter = "todos" | "vencida" | "proxima";
 export type DocumentAvailabilityFilter = "todos" | "Si" | "No" | "NA" | "sin-informar" | "pendientes";
 export type ProgressSeries = "ambas" | "real" | "esperado";
@@ -88,7 +88,7 @@ function readInitialNavigation() {
   if (typeof window === "undefined") return { view: "resumen" as AppView, criterion: null, subcriterion: null, brecha: null };
   const params = new URLSearchParams(window.location.search);
   const requestedView = params.get("vista") as AppView | null;
-  const view: AppView = requestedView && ["resumen", "avance", "warnings", "operacion", "reporte", "documentos", "criterios", "revision", "analista"].includes(requestedView)
+  const view: AppView = requestedView && ["resumen", "avance", "warnings", "operacion", "reporte", "documentos", "matriz", "criterios", "revision", "analista"].includes(requestedView)
     ? requestedView
     : "resumen";
   const code = params.get("c") ?? "";

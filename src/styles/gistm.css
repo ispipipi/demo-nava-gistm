@@ -247,8 +247,80 @@
 .nava-review-empty { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 18px; border: 1px dashed #cfd8d3; border-radius: 10px; color: #52625c; }
 .nava-critical-row:disabled, .nava-criterion-tile:disabled, .nava-document-criterion:disabled, .nava-warning-row:disabled { cursor: default; }
 .nava-critical-row:disabled:hover, .nava-criterion-tile:disabled:hover, .nava-document-criterion:disabled:hover, .nava-warning-row:disabled:hover { transform: none; }
+.nava-document-principle-view { gap: 18px; }
+.nava-matrix-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.nava-matrix-overview article { display: grid; gap: 8px; padding: 16px 18px; border: 1px solid #dfe5e1; border-radius: 12px; background: #fff; }
+.nava-matrix-overview article > span { color: #63716b; font-size: 13px; }
+.nava-matrix-overview strong { color: #173d35; font-size: 25px; line-height: 1; }
+.nava-matrix-overview strong small { color: #7a8781; font-size: 14px; font-weight: 500; }
+.nava-principle-document-panel { display: grid; gap: 16px; min-width: 0; }
+.nava-matrix-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.nava-matrix-search { display: flex; min-width: min(100%, 280px); align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid #dce3df; border-radius: 9px; background: #fff; color: #68756f; }
+.nava-matrix-search:focus-within { border-color: #18745f; box-shadow: 0 0 0 3px rgba(24,116,95,.1); }
+.nava-matrix-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #1a2c27; font: inherit; font-size: 13px; }
+.nava-matrix-legend { display: flex; flex-wrap: wrap; gap: 14px; color: #5c6963; font-size: 12px; }
+.nava-matrix-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.nava-matrix-legend i { display: grid; width: 21px; height: 21px; place-items: center; border-radius: 50%; font-style: normal; }
+.nava-matrix-legend .has-link { background: #dff2e8; color: #0b7650; }
+.nava-matrix-legend .no-link { background: #f0f3f1; color: #9aa49f; font-size: 18px; line-height: 1; }
+.nava-principle-document-scroll { overflow: auto; max-height: min(68vh, 820px); border: 1px solid #e0e6e2; border-radius: 10px; scrollbar-color: #aab8b1 #f1f4f2; }
+.nava-principle-document-table { width: max-content; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; }
+.nava-principle-document-table th, .nava-principle-document-table td { width: 132px; padding: 8px; border-right: 1px solid #e8edeb; border-bottom: 1px solid #e8edeb; text-align: center; vertical-align: middle; }
+.nava-principle-document-table thead th { position: sticky; z-index: 2; top: 0; height: 124px; background: #f7faf8; color: #47554f; font-size: 12px; font-weight: 600; }
+.nava-principle-document-table .nava-matrix-principle-head { position: sticky; z-index: 4; left: 0; width: 260px; min-width: 260px; text-align: left; }
+.nava-matrix-document-code { display: block; margin-bottom: 5px; color: #0b7650; font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 700; }
+.nava-matrix-document-name { display: -webkit-box; overflow: hidden; color: #25342e; font-size: 11px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.nava-principle-document-table thead th > small { display: block; margin-top: 5px; color: #7b8882; font-size: 10px; font-weight: 500; text-align: left; }
+.nava-principle-document-table tbody th.nava-matrix-principle { position: sticky; z-index: 1; left: 0; width: 260px; min-width: 260px; background: #fff; text-align: left; }
+.nava-matrix-principle { display: grid; grid-template-columns: 38px minmax(0,1fr); align-items: center; gap: 3px 8px; padding: 10px 12px !important; }
+.nava-matrix-principle > span { grid-row: span 2; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; background: #e9f3ef; color: #12634f; font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 700; }
+.nava-matrix-principle > strong { color: #1c2e28; font-size: 12px; line-height: 1.3; }
+.nava-matrix-principle > small { color: #7b8882; font-size: 10px; font-weight: 500; }
+.nava-principle-document-table td { height: 58px; background: #fff; }
+.nava-matrix-cell { position: relative; display: inline-grid; width: 31px; height: 31px; place-items: center; border: 0; border-radius: 50%; }
+.nava-matrix-cell.has-link { background: #dff2e8; color: #08754d; cursor: pointer; }
+.nava-matrix-cell.has-link:hover { background: #bde5d2; transform: scale(1.08); }
+.nava-matrix-cell.has-link .material-symbol { font-size: 18px; font-weight: 700; }
+.nava-matrix-cell.has-link small { position: absolute; right: -5px; bottom: -4px; min-width: 15px; padding: 1px 3px; border: 1px solid white; border-radius: 999px; background: #17694f; color: white; font-size: 9px; line-height: 1.2; }
+.nava-matrix-cell.no-link { display: inline-grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: #f2f5f3; color: #b2bbb6; font-size: 21px; line-height: 1; }
+.nava-matrix-footnote { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: #718079; font-size: 12px; line-height: 1.45; }
+.nava-matrix-footnote .material-symbol { flex: 0 0 auto; font-size: 17px; }
+.nava-baseline-overview { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 4px 18px; padding: 16px 18px; border: 1px solid #d7e4de; border-radius: 12px; background: #f5f9f7; }
+.nava-baseline-overview .nava-eyebrow { margin: 0 0 4px; }
+.nava-baseline-overview h2 { margin: 0; color: #20312b; font-size: 16px; }
+.nava-baseline-overview p:not(.nava-eyebrow) { margin: 4px 0 0; color: #68766f; font-size: 12px; }
+.nava-baseline-overview > strong { grid-column: 2; grid-row: 1 / span 2; color: #12634f; font-family: "Geist Mono", monospace; font-size: 25px; }
+.nava-baseline-overview > span { color: #45564f; font-size: 12px; font-weight: 600; }
+.nava-baseline-overview > small { grid-column: 3; color: #9b6700; font-size: 11px; font-weight: 600; }
+.nava-ficha-section { display: grid; gap: 12px; margin-top: 16px; padding: 15px; border: 1px solid #e1e8e4; border-radius: 10px; background: #fff; }
+.nava-ficha-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #e8eeeb; }
+.nava-ficha-section__heading .nava-eyebrow { margin: 0 0 3px; color: #0b7650; }
+.nava-ficha-section__heading h3 { margin: 0; color: #22342d; font-size: 16px; }
+.nava-ficha-section__heading > span { padding: 5px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.nava-ficha-section__heading > span.is-pending { background: #fff4d8; color: #8d6200; }
+.nava-ficha-section__heading > span.is-fixed { background: #e6f3ec; color: #17694f; }
+.nava-ficha-section .nava-ficha-fields { margin-top: 0; }
+.nava-approval-badge { display: flex; min-height: 40px; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #cfe6da; border-radius: 8px; background: #eaf5ef; color: #17694f; font-size: 12px; font-weight: 700; }
+.nava-approval-badge .material-symbol { flex: 0 0 auto; font-size: 17px; }
+.nava-baseline-approve { min-height: 40px; justify-content: center; gap: 7px; }
+.nava-baseline-approve:disabled { opacity: .48; cursor: not-allowed; }
+.nava-field select[multiple] { min-height: 132px; padding: 5px; }
+.nava-field select[multiple] option { padding: 6px; white-space: normal; }
+.nava-ficha-section .nava-data-notice { margin: 0; }
+.nava-followup-author { display: flex; align-items: center; gap: 5px; margin: 0; color: #5e6c66; font-size: 12px; }
+.nava-followup-author strong { color: #193e35; }
 @media (max-width: 760px) {
   .nava-review-grid { grid-template-columns: 1fr; }
   .nava-review-demo-label { align-self: flex-start; }
   .nava-review-view .nava-page-heading { flex-direction: column; }
+  .nava-matrix-overview { grid-template-columns: 1fr; gap: 8px; }
+  .nava-matrix-overview article { grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 12px; }
+  .nava-matrix-overview strong { font-size: 21px; }
+  .nava-matrix-toolbar { align-items: stretch; }
+  .nava-matrix-legend { justify-content: space-between; }
+  .nava-principle-document-scroll { max-height: 65vh; }
+  .nava-baseline-overview { grid-template-columns: 1fr auto; gap: 5px 12px; padding: 12px; }
+  .nava-baseline-overview > strong { grid-column: 2; grid-row: 1; }
+  .nava-baseline-overview > span, .nava-baseline-overview > small { grid-column: 1 / -1; }
+  .nava-ficha-section { padding: 11px; }
 }

@@ -46,6 +46,10 @@ export type Brecha = {
   filtro?: string;
   criterio: string;
   cumplimiento: Cumplimiento;
+  cumplimientoBase?: Cumplimiento;
+  lineaBaseAprobadaPor?: string;
+  lineaBaseAprobadaEn?: string;
+  documentosRecibidos?: string[];
   plan: PlanAccion | null;
   brechaPlan?: string;
   autor?: string;

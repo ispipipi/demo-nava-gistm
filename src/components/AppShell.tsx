@@ -14,6 +14,7 @@ const managementItems: Array<{ view: AppView; label: string; icon: string }> = [
   { view: "operacion", label: "Bandeja operativa", icon: "assignment_late" },
   { view: "reporte", label: "Reporte semanal", icon: "summarize" },
   { view: "documentos", label: "Documentos", icon: "folder_open" },
+  { view: "matriz", label: "Matriz buscaminas", icon: "grid_view" },
   { view: "criterios", label: "Principios críticos", icon: "flag" }
 ];
 
