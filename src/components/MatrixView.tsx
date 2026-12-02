@@ -5,7 +5,7 @@ import { useProjectStore } from "../store/useProjectStore";
 import { EvidenceRow } from "./EvidenceRow";
 import { formatPct, getSemaphore } from "../lib/semaphore";
 
-const typeOptions: Array<TipoEvidencia | "Todas"> = ["Todas", "ADM/RRHH", "GOB", "POL", "S&A", "TEC", "TKB"];
+const typeOptions: Array<TipoEvidencia | "Todas"> = ["Todas", "ADM/RRHH", "GOB", "POL", "S&A", "TEC", "TKB", "Sin clasificar"];
 
 export function MatrixView({ project }: { project: Proyecto }) {
   const { temas, collapsedThemes, toggleTheme } = useProjectStore();

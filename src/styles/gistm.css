@@ -283,6 +283,19 @@
 .nava-matrix-cell.has-link .material-symbol { font-size: 18px; font-weight: 700; }
 .nava-matrix-cell.has-link small { position: absolute; right: -5px; bottom: -4px; min-width: 15px; padding: 1px 3px; border: 1px solid white; border-radius: 999px; background: #17694f; color: white; font-size: 9px; line-height: 1.2; }
 .nava-matrix-cell.no-link { display: inline-grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: #f2f5f3; color: #b2bbb6; font-size: 21px; line-height: 1; }
+.nava-matrix-cell.can-activate { border: 1px solid transparent; cursor: pointer; }
+.nava-matrix-cell.can-activate .material-symbol { font-size: 16px; }
+.nava-matrix-cell.can-activate:hover, .nava-matrix-cell.can-activate:focus-visible { border-color: #8fc8b1; background: #e0f2e8; color: #08754d; outline: none; }
+.nava-matrix-activate-overlay { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(16, 35, 29, .42); }
+.nava-matrix-activate-dialog { position: relative; width: min(480px, 100%); padding: 26px; border: 1px solid #dce5df; border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgba(12, 36, 29, .24); }
+.nava-matrix-activate-dialog h2 { margin: 4px 38px 8px 0; color: #1c2e28; font-size: 23px; line-height: 1.2; }
+.nava-matrix-activate-document { margin: 0 0 18px; color: #607069; font-size: 13px; line-height: 1.5; }
+.nava-matrix-activate-close { position: absolute; top: 16px; right: 16px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #e0e7e3; border-radius: 9px; background: #fff; color: #56635d; cursor: pointer; }
+.nava-matrix-activate-field { display: grid; gap: 7px; color: #34443d; font-size: 13px; font-weight: 600; }
+.nava-matrix-activate-field select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #d5dfd9; border-radius: 8px; background: #fff; color: #20332c; font: inherit; }
+.nava-matrix-activate-empty { padding: 12px; border: 1px solid #e8e3ce; border-radius: 9px; background: #fbf8ed; color: #655a38; font-size: 13px; line-height: 1.5; }
+.nava-matrix-activate-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.nava-matrix-activate-actions button:disabled { cursor: not-allowed; opacity: .55; }
 .nava-matrix-footnote { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: #718079; font-size: 12px; line-height: 1.45; }
 .nava-matrix-footnote .material-symbol { flex: 0 0 auto; font-size: 17px; }
 .nava-baseline-overview { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 4px 18px; padding: 16px 18px; border: 1px solid #d7e4de; border-radius: 12px; background: #f5f9f7; }

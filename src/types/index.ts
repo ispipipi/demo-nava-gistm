@@ -11,7 +11,7 @@ export type SemaforoEstado = "verde" | "amarillo" | "naranjo" | "rojo" | "gris";
 export type Rol = "analista" | "senior" | "cliente";
 export type Cumplimiento = number | "NA" | null;
 
-export type TipoEvidencia = "ADM/RRHH" | "GOB" | "POL" | "S&A" | "TEC" | "TKB";
+export type TipoEvidencia = "ADM/RRHH" | "GOB" | "POL" | "S&A" | "TEC" | "TKB" | "Sin clasificar";
 
 export type EvidenciaTemplate = {
   id: number;

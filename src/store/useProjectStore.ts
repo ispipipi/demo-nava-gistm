@@ -166,6 +166,25 @@ function buildMmgLasBambasProject(): Proyecto {
   };
 }
 
+function mergeSeedProject(seed: Proyecto, saved: Proyecto): Proyecto {
+  const savedEvidenceById = new Map(saved.evidencias.map((item) => [item.id, item]));
+  const seedEvidenceById = new Map(seed.evidencias.map((item) => [item.id, item]));
+  const evidencias = seed.evidencias.map((item) => ({ ...item, ...savedEvidenceById.get(item.id) }));
+  for (const item of saved.evidencias) {
+    if (!seedEvidenceById.has(item.id)) evidencias.push(item);
+  }
+
+  const keyOf = (item: Brecha) => `${item.evidenciaId}|${item.criterio}`;
+  const savedBrechaByKey = new Map(saved.brechas.map((item) => [keyOf(item), item]));
+  const seedBrechaKeys = new Set(seed.brechas.map(keyOf));
+  const brechas = seed.brechas.map((item) => ({ ...item, ...savedBrechaByKey.get(keyOf(item)) }));
+  for (const item of saved.brechas) {
+    if (!seedBrechaKeys.has(keyOf(item))) brechas.push(item);
+  }
+
+  return { ...seed, ...saved, evidencias, brechas };
+}
+
 function initialState() {
   const navigation = readInitialNavigation();
   return {
@@ -309,6 +328,22 @@ export const useProjectStore = create<ProjectState>()(
     }),
     {
       name: "nava-gistm-demo-v7-project-edits",
+      version: 8,
+      migrate: (persistedState) => persistedState,
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<Pick<ProjectState, "proyectos" | "currentProjectId">> | undefined;
+        if (!persisted?.proyectos) return currentState;
+        const savedById = new Map(persisted.proyectos.map((project) => [project.id, project]));
+        const seededIds = new Set(currentState.proyectos.map((project) => project.id));
+        const proyectos = currentState.proyectos.map((project) => {
+          const saved = savedById.get(project.id);
+          return saved ? mergeSeedProject(project, saved) : project;
+        });
+        for (const project of persisted.proyectos) {
+          if (!seededIds.has(project.id)) proyectos.push(project);
+        }
+        return { ...currentState, ...persisted, proyectos };
+      },
       partialize: (state) => ({ proyectos: state.proyectos, currentProjectId: state.currentProjectId })
     }
   )
