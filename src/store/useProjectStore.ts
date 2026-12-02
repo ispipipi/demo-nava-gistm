@@ -182,7 +182,17 @@ function mergeSeedProject(seed: Proyecto, saved: Proyecto): Proyecto {
     if (!seedBrechaKeys.has(keyOf(item))) brechas.push(item);
   }
 
-  return { ...seed, ...saved, evidencias, brechas };
+  return {
+    ...seed,
+    ...saved,
+    // The Excel seed is the source of truth for this demo's loaded scope.
+    // Older browser storage can contain empty arrays from a blank project and
+    // must not hide the three imported principles or their source records.
+    principiosActivos: seed.principiosActivos?.length ? seed.principiosActivos : saved.principiosActivos,
+    criteriosNava: Array.from(new Set([...(seed.criteriosNava ?? []), ...(saved.criteriosNava ?? [])])),
+    evidencias,
+    brechas
+  };
 }
 
 function initialState() {
@@ -328,8 +338,20 @@ export const useProjectStore = create<ProjectState>()(
     }),
     {
       name: "nava-gistm-demo-v7-project-edits",
-      version: 8,
-      migrate: (persistedState) => persistedState,
+      version: 9,
+      migrate: (persistedState) => {
+        const persisted = persistedState as Partial<Pick<ProjectState, "proyectos" | "currentProjectId">> | undefined;
+        if (!persisted?.proyectos) return persistedState;
+
+        const seededProjects = [buildMmgLasBambasProject(), buildP25006Project()];
+        const seedById = new Map(seededProjects.map((project) => [project.id, project]));
+        const proyectos = persisted.proyectos.map((saved) => {
+          const seed = seedById.get(saved.id);
+          return seed ? mergeSeedProject(seed, saved) : saved;
+        });
+
+        return { ...persisted, proyectos };
+      },
       merge: (persistedState, currentState) => {
         const persisted = persistedState as Partial<Pick<ProjectState, "proyectos" | "currentProjectId">> | undefined;
         if (!persisted?.proyectos) return currentState;
