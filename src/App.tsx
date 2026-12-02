@@ -73,7 +73,7 @@ function App() {
       ) : view === "analista" ? (
         <CriteriaDashboard key={project.id} project={project} onOpenAnalyst={openAnalyst} />
       ) : (
-        <ManagementDashboard project={visibleProject} role={role} view={view} onViewChange={setView} onOpenAnalyst={openAnalyst} />
+        <ManagementDashboard project={view === "matriz" ? project : visibleProject} role={role} view={view} onViewChange={setView} onOpenAnalyst={openAnalyst} />
       )}
       <MentatCopilot project={visibleProject} open={mentatOpen} onOpenChange={setMentatOpen} />
       {view === "analista" && validSelectedEvidenceId && <FichaPanel project={project} evidenceId={selectedEvidenceId as number} />}
